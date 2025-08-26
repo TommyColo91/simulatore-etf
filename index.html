@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulatore Portafoglio - Monte Carlo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+  <script src="https://d3js.org/d3-array.v3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Simulatore Portafoglio ETF</h1>
+    <p class="subtitle">Monte Carlo Simulation</p>
+  </header>
+
+  <main class="container">
+    <!-- Sezione 1: Inserimento ETF -->
+    <section class="card">
+      <h2>1) Inserisci gli ETF</h2>
+      <div class="etf-form">
+        <input id="etfTicker" class="input" placeholder="Ticker">
+        <input id="etfName" class="input" placeholder="Nome">
+        <input id="etfWeight" class="input" type="number" placeholder="Peso %">
+        <input id="etfMu" class="input" type="number" placeholder="Rendimento % annuo">
+        <input id="etfSigma" class="input" type="number" placeholder="Volatilità % annua">
+        <select id="etfClass" class="input">
+          <option value="" disabled selected>Asset Class</option>
+          <option>Azionario USA</option>
+          <option>Azionario Europa</option>
+          <option>Obbligazioni Governative</option>
+          <option>Obbligazioni Corporate</option>
+          <option>Mercati Emergenti</option>
+          <option>Giappone</option>
+          <option>Bitcoin</option>
+        </select>
+
+        <div class="form-actions">
+          <button id="addEtf" class="btn primary">+ Aggiungi ETF</button>
+          <button id="clearAll" class="btn ghost">🗑️ Svuota</button>
+        </div>
+      </div>
+
+      <table class="etf-table">
+        <thead>
+          <tr>
+            <th>Ticker</th><th>Nome</th><th>Peso %</th><th>Rendimento %</th><th>Volatilità %</th><th>Asset Class</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="etfTable"></tbody>
+        <tfoot>
+          <tr><td colspan="7">Somma pesi: <span id="weightSum">0%</span></td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- Sezione 2: Parametri simulazione -->
+    <section class="card">
+      <h2>2) Parametri simulazione</h2>
+      <div class="sim-form">
+        <label>Investimento iniziale<input id="initial" type="number" value="10000" class="input"></label>
+        <label>Versamento periodico<input id="recurring" type="number" value="200" class="input"></label>
+        <label>Frequenza
+          <select id="freq" class="input">
+            <option value="monthly">Mensile</option>
+            <option value="quarterly">Trimestrale</option>
+            <option value="yearly">Annuale</option>
+            <option value="none">Nessuno</option>
+          </select>
+        </label>
+        <label>Orizzonte (anni)<input id="years" type="number" value="10" class="input"></label>
+        <label>Simulazioni<input id="sims" type="number" value="2000" class="input"></label>
+        <label>Ribilanciamento
+          <select id="rebal" class="input">
+            <option value="yearly">Annuale</option>
+            <option value="quarterly">Trimestrale</option>
+            <option value="none">Nessuno</option>
+          </select>
+          
+        </label>
+        <button id="runMC" class="btn primary wide">🚀 Avvia simulazione</button>
+      </div>
+    </section>
+
+    <!-- Sezione 3: Risultati -->
+    <section class="card">
+      <h2>3) Risultati</h2>
+      <div class="kpi-grid">
+        <div class="kpi" title="Mediana del portafoglio dopo l’orizzonte di investimento.">
+          <h3>Mediana</h3><p id="kpiMedian">—</p>
+        </div>
+        <div class="kpi" title="Intervallo 10%-90% dei valori finali del portafoglio.">
+          <h3>Intervallo 80%</h3><p id="kpiBand">—</p>
+        </div>
+        <div class="kpi" title="Massimo drawdown registrato tra i percorsi simulati.">
+          <h3>Drawdown massimo</h3><p id="kpiDrawdown">0 €</p>
+        </div>
+        <div class="kpi" title="Value at Risk al 5% (quantile 5%).">
+          <h3>Value at Risk 5%</h3><p id="kpiVaR"></p>
+        </div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Andamento simulazioni</h3>
+          <canvas id="pathsChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Distribuzione finale</h3>
+          <canvas id="distChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Simulatore a fini educativi · Non costituisce consulenza finanziaria</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

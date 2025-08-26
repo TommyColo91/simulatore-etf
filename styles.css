@@ -1,0 +1,251 @@
+/* Reset base e body */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #0f111a;
+  color: #f0f0f0;
+  line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  padding: 1rem 2rem;
+  background-color: #1a1c2b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+header .subtitle {
+  font-size: 0.95rem;
+  color: #999;
+}
+
+header button {
+  background: none;
+  border: 1px solid #555;
+  color: #f0f0f0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Main layout */
+main {
+  flex: 1;
+  padding: 2rem 3%; /* ridotte le bande laterali */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* Card / Sezioni */
+.card {
+  background-color: #1a1c2b;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* Titoli */
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+/* ETF Form */
+.etf-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;          /* spazio tra i campi */
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.etf-form input,
+.etf-form select {
+  flex: 1 1 150px;
+  min-width: 120px;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background-color: #0f111a;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+}
+
+.etf-form input:focus,
+.etf-form select:focus {
+  outline: none;
+  border-color: #00d9ff;
+}
+
+/* Bottoni ETF */
+.etf-form .form-actions {
+  display: flex;
+  gap: 1rem;          /* spazio tra pulsanti */
+  flex-wrap: wrap;
+}
+
+/* Tabelle ETF */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.4rem;
+  margin-top: 1rem;
+}
+
+thead th {
+  text-align: left;
+  padding: 0.5rem;
+  background-color: #222436;
+  border-radius: 6px;
+}
+
+tbody td {
+  padding: 0.5rem;
+  background-color: #1f2133;
+  border-radius: 6px;
+}
+
+tbody tr td:last-child {
+  text-align: center;
+}
+
+/* Sim Form */
+.sim-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.sim-form label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 150px;
+  min-width: 120px;
+}
+
+.sim-form input,
+.sim-form select {
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background-color: #0f111a;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+}
+
+.sim-form input:focus,
+.sim-form select:focus {
+  outline: none;
+  border-color: #00d9ff;
+}
+
+/* Pulsante sim */
+.sim-form button {
+  flex: 1 1 auto;
+  margin-top: 0.5rem;
+}
+
+/* KPI */
+.kpi-grid {
+  display: flex;
+  gap: 1.5rem;  /* aumentato gap tra KPI */
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem; /* spazio tra KPI e grafici */
+}
+.kpi {
+  flex: 1 1 150px;
+  background-color: #222436;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.kpi h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.kpi p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Grafici */
+.charts-row {
+  display: flex;
+  gap: 1.5rem;   /* maggiore distanza tra grafici */
+  flex-wrap: wrap;
+}
+
+.chart-box {
+  flex: 1 1 400px;
+  background-color: #222436;
+  padding: 1rem;
+  border-radius: 10px;
+  position: relative; /* utile per overlay se serve */
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #1a1c2b;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Pulsanti */
+.btn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.btn.primary {
+  background-color: #00d9ff;
+  color: #0f111a;
+}
+
+.btn.ghost {
+  background-color: transparent;
+  border: 1px solid #00d9ff;
+  color: #00d9ff;
+}
+
+.btn.wide {
+  flex: 1 1 100%;
+}
+
+/* Tooltip info icon */
+.kpi h3::after {
+  content: " ℹ️";
+  font-size: 0.8rem;
+  margin-left: 0.2rem;
+  cursor: pointer;
+  color: #00d9ff;
+}
